@@ -1,0 +1,21 @@
+<div class="monitor-card">
+  <app-avatar [photo]="photo()" [name]="name()"></app-avatar>
+
+  <div class="monitor-info">
+    <h3>{{ name() }}</h3>
+    <p>{{ email() }}</p>
+    <p>{{ phone() }}</p>
+  </div>
+
+  <div class="monitor-actions">
+    <app-icon-button
+      icon="edit"
+      (clicked)="editClicked.emit()">
+    </app-icon-button>
+
+    <app-icon-button
+      icon="delete"
+      (clicked)="deleteClicked.emit()">
+    </app-icon-button>
+  </div>
+</div>

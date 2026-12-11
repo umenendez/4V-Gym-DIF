@@ -1,0 +1,32 @@
+.monitor-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background-color: white;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.monitor-info {
+  flex: 1;
+  min-width: 0;
+
+  h3 {
+    margin: 0 0 8px;
+  }
+
+  p {
+    margin: 4px 0;
+    color: #666666;
+    overflow-wrap: anywhere;
+  }
+}
+
+.monitor-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
