@@ -1,0 +1,16 @@
+
+<button
+  type="button"
+  class="icon-button"
+  (click)="clicked.emit()"
+  [attr.aria-label]="icon()">
+
+  @if (icon() === 'add') {
+    +
+  } @else if (icon() === 'edit') {
+    ✎
+  } @else if (icon() === 'delete') {
+    ×
+  }
+
+</button>
