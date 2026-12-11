@@ -1,9 +1,17 @@
 import { Component } from '@angular/core';
+import {
+  RouterLink,
+  RouterLinkActive
+} from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-bottom-nav',
-  styleUrl: './bottom-nav.scss',
+  standalone: true,
+  imports: [
+    RouterLink,
+    RouterLinkActive
+  ],
   templateUrl: './bottom-nav.html',
+  styleUrl: './bottom-nav.scss'
 })
-export class BottomNav {}
+export class BottomNavComponent {}

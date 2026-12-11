@@ -1,6 +1,9 @@
+@use '../../../styles/variables' as *;
+
 .header {
-  height: 180px;
-  background-color: #d9d9d9;
+  height: $header-height;
+
+  background-color: $secondary-color;
 
   display: flex;
   align-items: center;
@@ -10,11 +13,21 @@
 
   h1 {
     margin: 0;
-    color: #d65b5e;
-    font-size: 64px;
+
+    color: $primary-color;
+
+    font-size: $font-size-header;
     font-weight: 400;
+
     letter-spacing: 3px;
   }
 }
 
+.logo {
+  position: absolute;
+  left: 65px;
+  top: 25px;
+  width: 130px;
+  height: 130px;
+}
 

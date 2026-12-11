@@ -1,0 +1,55 @@
+@use '../../../styles/variables' as *;
+
+.bottom-nav {
+  height: $bottom-nav-height;
+
+  position: fixed;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+
+  display: flex;
+
+  background: $white-color;
+
+  z-index: 20;
+}
+
+.nav-item {
+  width: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 30px;
+
+  text-decoration: none;
+
+  color: $text-color;
+
+  font-size: $font-size-large;
+
+  border-top: 8px solid transparent;
+
+  transition: 0.2s;
+
+  .icon {
+    color: currentColor;
+  }
+}
+
+.nav-item.active {
+  color: $primary-color;
+
+  border-top-color: $primary-color;
+}
+
+.calendar-icon {
+  font-size: 55px;
+}
+
+.monitor-icon {
+  font-size: 50px;
+}
