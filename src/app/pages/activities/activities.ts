@@ -1,13 +1,33 @@
 import { Component, signal } from '@angular/core';
 import { IconButton } from '../../components/icon-button/icon-button';
+import { ActivityForm } from '../../components/activity-form/activity-form';
+import { Popup } from '../../components/popup/popup';
 
 @Component({
-  imports: [IconButton],
+  imports: [IconButton, ActivityForm, Popup],
   selector: 'app-activities',
   styleUrl: './activities.scss',
   templateUrl: './activities.html',
 })
 export class Activities {
+
+  showActivityPopup = signal(false);
+selectedTimeSlot: number | null = null;
+
+openActivityPopup(index: number): void {
+  this.selectedTimeSlot = index;
+  this.showActivityPopup.set(true);
+}
+
+closeActivityPopup(): void {
+  this.showActivityPopup.set(false);
+  this.selectedTimeSlot = null;
+}
+
+saveActivity(): void {
+  console.log('Guardar actividad en la franja:', this.selectedTimeSlot);
+  this.closeActivityPopup();
+}
 
   selectedDate = signal(new Date(2026, 11, 11));
 
