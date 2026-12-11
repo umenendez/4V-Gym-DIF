@@ -1,9 +1,16 @@
-import { Component } from '@angular/core';
+
+import { Component, input } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-avatar',
-  styleUrl: './avatar.scss',
+  imports: [],
   templateUrl: './avatar.html',
+  styleUrl: './avatar.scss',
 })
-export class Avatar {}
+export class Avatar {
+
+  photo = input<string>('');
+
+  name = input<string>('');
+
+}
