@@ -1,0 +1,37 @@
+.monitor-carousel {
+  width: 100%;
+}
+
+.carousel-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.carousel-button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background-color: #333333;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+}
+
+.carousel-counter {
+  text-align: center;
+  color: #666666;
+  margin-top: 12px;
+}
+
+.empty-message {
+  text-align: center;
+  color: #666666;
+}
