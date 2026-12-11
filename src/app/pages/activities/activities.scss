@@ -1,0 +1,272 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.activities-page {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 55px;
+  padding: 28px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  background-color: #ffffff;
+}
+
+/* CALENDARIO */
+
+.calendar-panel {
+  width: 100%;
+  height: fit-content;
+  padding: 12px;
+  background-color: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: #263445;
+  }
+}
+
+.calendar-arrow {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  background: white;
+  color: #263445;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.calendar-weekdays {
+  margin-bottom: 12px;
+
+  span {
+    font-size: 11px;
+    color: #888888;
+  }
+}
+
+.calendar-days {
+  row-gap: 13px;
+}
+
+.calendar-day {
+  font-size: 13px;
+  color: #172333;
+  cursor: pointer;
+
+  &.muted {
+    color: #aab0b8;
+  }
+
+  &.selected {
+    color: #d15e61;
+    font-weight: 700;
+  }
+}
+
+/* PLANIFICACIÓN DIARIA */
+
+.daily-schedule {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.schedule-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+
+  h1 {
+    margin: 0;
+    color: #707070;
+    font-size: clamp(24px, 3vw, 42px);
+    font-weight: 400;
+    text-align: center;
+  }
+}
+
+.date-arrow {
+  border: none;
+  background: transparent;
+  color: #cf5e61;
+  font-size: 52px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.schedule-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 169px;
+}
+
+.time-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  color: #111111;
+  font-size: 27px;
+}
+
+.activity-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+.occupied {
+  background-color: #d9d9d9;
+}
+
+.free {
+  background-color: #287e40;
+  color: white;
+  justify-content: center;
+
+  > span {
+    font-size: 36px;
+    font-weight: 600;
+  }
+
+  app-icon-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+  }
+}
+
+.slot-monitors {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.slot-monitor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #c85e62;
+  font-size: 16px;
+  text-align: center;
+}
+
+.monitor-symbol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 75px;
+  height: 85px;
+  gap: 5px;
+}
+
+.monitor-head {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #cf5e61;
+}
+
+.monitor-body {
+  display: block;
+  width: 68px;
+  height: 37px;
+  border-radius: 38px 38px 8px 8px;
+  background-color: #cf5e61;
+}
+
+.activity-symbol {
+  position: absolute;
+  top: 50%;
+  right: 22%;
+  transform: translateY(-50%);
+  font-size: 65px;
+}
+
+.slot-actions {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+/* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+
+@media (max-width: 850px) {
+  .activities-page {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 18px;
+  }
+
+  .calendar-panel {
+    max-width: 350px;
+  }
+
+  .schedule-row {
+    grid-template-columns: 75px minmax(0, 1fr);
+    min-height: 145px;
+  }
+
+  .time-label {
+    font-size: 19px;
+  }
+
+  .slot-monitors {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .slot-monitor {
+    font-size: 12px;
+  }
+
+  .monitor-symbol {
+    font-size: 38px;
+  }
+
+  .activity-symbol {
+    font-size: 40px;
+  }
+}

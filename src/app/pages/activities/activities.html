@@ -1,1 +1,107 @@
-<p>activities works!</p>
+<div class="activities-page">
+
+  <!-- Calendario lateral -->
+  <aside class="calendar-panel">
+
+    <div class="calendar-header">
+      <button type="button" class="calendar-arrow">‹</button>
+      <h2>Diciembre 2023</h2>
+      <button type="button" class="calendar-arrow">›</button>
+    </div>
+
+    <div class="calendar-weekdays">
+      @for (weekday of ['D', 'L', 'M', 'X', 'J', 'V', 'S']; track $index) {
+        <span>{{ weekday }}</span>
+      }
+    </div>
+
+    <div class="calendar-days">
+      @for (date of calendarDays; track $index) {
+        <span
+          class="calendar-day"
+          [class.muted]="date.muted"
+          [class.selected]="date.selected">
+          {{ date.day }}
+        </span>
+      }
+    </div>
+
+  </aside>
+
+  <!-- Planificación del día -->
+  <main class="daily-schedule">
+
+    <div class="schedule-header">
+      <button type="button" class="date-arrow" (click)="previousDay()">«</button>
+
+      <h1>7 Diciembre 2023</h1>
+
+      <button type="button" class="date-arrow" (click)="nextDay()">»</button>
+    </div>
+
+    <div class="schedule-slots">
+
+      @for (slot of timeSlots; track slot.start) {
+
+        <div class="schedule-row">
+
+          <div class="time-label">
+            <span>{{ slot.start }}</span>
+            <span>{{ slot.end }}</span>
+          </div>
+
+          @if (slot.occupied) {
+
+            <div class="activity-slot occupied">
+
+              <div class="slot-monitors">
+                @for (monitor of slot.monitors; track monitor) {
+                  <div class="slot-monitor">
+                    <span class="monitor-symbol">
+                     <span class="monitor-head"></span>
+                     <span class="monitor-body"></span>
+                     </span>
+
+                    <span>{{ monitor }}</span>
+                </div>
+                }
+              </div>
+
+              <span class="activity-symbol">{{ slot.activity }}</span>
+
+              <div class="slot-actions">
+                <app-icon-button
+                  icon="delete"
+                  (clicked)="deleteActivity()">
+                </app-icon-button>
+
+                <app-icon-button
+                  icon="edit"
+                  (clicked)="editActivity()">
+                </app-icon-button>
+              </div>
+
+            </div>
+
+          } @else {
+
+            <div class="activity-slot free">
+              <span>FREE</span>
+
+              <app-icon-button
+                icon="add"
+                (clicked)="addActivity()">
+              </app-icon-button>
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+  </main>
+
+</div>
