@@ -72,16 +72,14 @@
 }
 
 .calendar-day {
-  font-size: 13px;
-  color: #172333;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
   cursor: pointer;
 
-  &.muted {
-    color: #aab0b8;
-  }
-
   &.selected {
-    color: #d15e61;
+    color: #cf5e61;
     font-weight: 700;
   }
 }

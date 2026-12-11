@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { IconButton } from '../../components/icon-button/icon-button';
 
 @Component({
@@ -8,44 +8,100 @@ import { IconButton } from '../../components/icon-button/icon-button';
   templateUrl: './activities.html',
 })
 export class Activities {
-  calendarDays = [
-    { day: 30, muted: true },
-    { day: 1, muted: false },
-    { day: 2, muted: false },
-    { day: 3, muted: false },
-    { day: 4, muted: false },
-    { day: 5, muted: false },
-    { day: 6, muted: false },
-    { day: 7, muted: false, selected: true },
-    { day: 8, muted: false },
-    { day: 9, muted: false },
-    { day: 10, muted: false },
-    { day: 11, muted: false },
-    { day: 12, muted: false },
-    { day: 13, muted: false },
-    { day: 14, muted: false },
-    { day: 15, muted: false },
-    { day: 16, muted: false },
-    { day: 17, muted: false },
-    { day: 18, muted: false },
-    { day: 19, muted: false },
-    { day: 20, muted: false },
-    { day: 21, muted: false },
-    { day: 22, muted: false },
-    { day: 23, muted: false },
-    { day: 24, muted: false },
-    { day: 25, muted: false },
-    { day: 26, muted: false },
-    { day: 27, muted: false },
-    { day: 28, muted: false },
-    { day: 29, muted: false },
-    { day: 30, muted: false },
-    { day: 31, muted: false },
-    { day: 1, muted: true },
-    { day: 2, muted: true },
-    { day: 3, muted: true },
-  ];
 
+  selectedDate = signal(new Date(2026, 11, 11));
+
+displayedMonth = signal(new Date(2026, 11, 1));
+
+  weekdays = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+
+  get monthLabel(): string {
+    return this.displayedMonth().toLocaleDateString('es-ES', {
+      month: 'long',
+      year: 'numeric',
+    });
+  }
+
+  get dateLabel(): string {
+    return this.selectedDate().toLocaleDateString('es-ES', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+  }
+
+  get calendarDays(): {
+    date: Date;
+    day: number;
+    muted: boolean;
+    selected: boolean;
+  }[] {
+    const month = this.displayedMonth();
+    const firstDay = new Date(month.getFullYear(), month.getMonth(), 1);
+
+    const startDate = new Date(firstDay);
+    startDate.setDate(firstDay.getDate() - firstDay.getDay());
+
+    const days = [];
+
+    for (let i = 0; i < 42; i++) {
+      const date = new Date(startDate);
+      date.setDate(startDate.getDate() + i);
+
+      days.push({
+        date,
+        day: date.getDate(),
+        muted: date.getMonth() !== month.getMonth(),
+        selected: this.isSameDay(date, this.selectedDate()),
+      });
+    }
+
+    return days;
+  }
+
+  private isSameDay(date1: Date, date2: Date): boolean {
+    return date1.getDate() === date2.getDate()
+      && date1.getMonth() === date2.getMonth()
+      && date1.getFullYear() === date2.getFullYear();
+  }
+
+  selectDate(date: Date): void {
+    this.selectedDate.set(new Date(date));
+
+    this.displayedMonth.set(
+      new Date(date.getFullYear(), date.getMonth(), 1)
+    );
+  }
+
+  previousMonth(): void {
+    const month = this.displayedMonth();
+
+    this.displayedMonth.set(
+      new Date(month.getFullYear(), month.getMonth() - 1, 1)
+    );
+  }
+
+  nextMonth(): void {
+    const month = this.displayedMonth();
+
+    this.displayedMonth.set(
+      new Date(month.getFullYear(), month.getMonth() + 1, 1)
+    );
+  }
+
+  previousDay(): void {
+    const date = new Date(this.selectedDate());
+    date.setDate(date.getDate() - 1);
+    this.selectDate(date);
+  }
+
+  nextDay(): void {
+    const date = new Date(this.selectedDate());
+    date.setDate(date.getDate() + 1);
+    this.selectDate(date);
+  }
+
+  // Conservamos los horarios y sus datos de prueba.
   timeSlots = [
     {
       start: '10:00',
@@ -69,14 +125,6 @@ export class Activities {
       activity: '🧘',
     },
   ];
-
-  previousDay(): void {
-    console.log('Día anterior');
-  }
-
-  nextDay(): void {
-    console.log('Día siguiente');
-  }
 
   addActivity(): void {
     console.log('Añadir actividad');
