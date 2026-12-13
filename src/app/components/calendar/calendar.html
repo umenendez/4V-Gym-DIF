@@ -1,0 +1,23 @@
+<div class="calendar">
+
+  <div class="calendar-header">
+    <button type="button" class="calendar-arrow" (click)="previousMonth()">‹</button>
+    <h2>{{ monthLabel }}</h2>
+    <button type="button" class="calendar-arrow" (click)="nextMonth()">›</button>
+  </div>
+
+  <div class="calendar-weekdays">
+    @for (weekday of weekdays; track $index) {
+      <span>{{ weekday }}</span>
+    }
+  </div>
+
+  <div class="calendar-days">
+    @for (day of calendarDays; track $index) {
+      <button type="button" [className]="day.cssClass" (click)="selectDate(day.date)">
+        {{ day.day }}
+      </button>
+    }
+  </div>
+
+</div>
