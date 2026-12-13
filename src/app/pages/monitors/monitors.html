@@ -10,7 +10,8 @@
 
   <app-monitor-carousel
     [monitors]="filteredMonitors()"
-    (editMonitor)="openEditPopup($event)">
+    (editMonitor)="openEditPopup($event)"
+    (deleteMonitor)="deleteMonitor($event)">
   </app-monitor-carousel>
 </div>
 

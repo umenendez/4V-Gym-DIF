@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Monitor } from '../../models/monitor.model';
 import { MonitorService } from '../../services/monitor-service';
+import { ActivityService } from '../../services/activity-service';
 import { MonitorSearch } from '../../components/monitor-search/monitor-search';
 import { MonitorCarousel } from '../../components/monitor-carousel/monitor-carousel';
 import { IconButton } from '../../components/icon-button/icon-button';
@@ -24,7 +25,10 @@ export class Monitors {
   private allMonitors: Monitor[] = [];
   private subscriptionUpdate: Subscription | null = null;
 
-  constructor(private monitorService: MonitorService) {}
+  constructor(
+    private monitorService: MonitorService,
+    private activityService: ActivityService
+  ) {}
 
   ngOnInit() {
     this.loadMonitors();
@@ -81,6 +85,17 @@ export class Monitors {
     request.subscribe(() => {
       this.monitorService.notifyUpdateMonitors(null);
       this.closePopup();
+    });
+  }
+
+  deleteMonitor(monitor: Monitor) {
+    if (this.activityService.hasActivitiesWithMonitor(monitor.id!)) {
+      alert('No se puede borrar a ' + monitor.name + ' porque tiene actividades asignadas.');
+      return;
+    }
+
+    this.monitorService.deleteMonitor(monitor.id!).subscribe(() => {
+      this.monitorService.notifyUpdateMonitors(null);
     });
   }
 }
