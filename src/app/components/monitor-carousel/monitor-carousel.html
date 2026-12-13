@@ -1,42 +1,25 @@
 <div class="monitor-carousel">
-
   @if (monitors().length > 0) {
-
     <div class="carousel-content">
+      <button type="button" class="carousel-button"
+        [disabled]="!canGoPrevious" (click)="previous()">«</button>
 
-      <button
-        type="button"
-        class="carousel-button"
-        [disabled]="currentIndex === 0"
-        (click)="previous()">
-        ‹
-      </button>
+      <div class="carousel-cards">
+        @for (monitor of visibleMonitors; track monitor.id) {
+          <app-monitor-card
+            [name]="monitor.name"
+            [email]="monitor.email"
+            [phone]="monitor.phone"
+            (editClicked)="editMonitor.emit(monitor)"
+            (deleteClicked)="deleteMonitor.emit(monitor)">
+          </app-monitor-card>
+        }
+      </div>
 
-      <app-monitor-card
-        [name]="monitors()[currentIndex].name"
-        [photo]="monitors()[currentIndex].photo"
-        [email]="monitors()[currentIndex].email"
-        [phone]="monitors()[currentIndex].phone"
-        (editClicked)="editMonitor.emit(monitors()[currentIndex])"
-        (deleteClicked)="deleteMonitor.emit(monitors()[currentIndex])">
-      </app-monitor-card>
-
-      <button
-        type="button"
-        class="carousel-button"
-        [disabled]="currentIndex === monitors().length - 1"
-        (click)="next()">
-        ›
-      </button>
-
+      <button type="button" class="carousel-button"
+        [disabled]="!canGoNext" (click)="next()">»</button>
     </div>
-
-    <p class="carousel-counter">
-      {{ currentIndex + 1 }} / {{ monitors().length }}
-    </p>
-
   } @else {
     <p class="empty-message">No hay monitores disponibles.</p>
   }
-
 </div>

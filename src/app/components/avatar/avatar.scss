@@ -1,8 +1,29 @@
+@use '../../../styles/variables' as *;
+
+:host {
+  display: block;
+}
 
 .avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
   width: 100px;
   height: 100px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #dddddd;
+
+  .head {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: $primary-color;
+  }
+
+  .body {
+    width: 90px;
+    height: 44px;
+    border-radius: 45px 45px 8px 8px;
+    background-color: $primary-color;
+  }
 }

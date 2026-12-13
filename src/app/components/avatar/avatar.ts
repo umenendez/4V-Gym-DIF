@@ -1,4 +1,3 @@
-
 import { Component, input } from '@angular/core';
 
 @Component({
@@ -8,9 +7,5 @@ import { Component, input } from '@angular/core';
   styleUrl: './avatar.scss',
 })
 export class Avatar {
-
-  photo = input<string>('');
-
   name = input<string>('');
-
 }

@@ -1,3 +1,5 @@
+@use '../../../styles/variables' as *;
+
 .monitor-carousel {
   width: 100%;
 }
@@ -5,33 +7,32 @@
 .carousel-content {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 24px;
+}
+
+.carousel-cards {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
 }
 
 .carousel-button {
-  width: 36px;
-  height: 36px;
   border: none;
-  border-radius: 50%;
-  background-color: #333333;
-  color: white;
-  font-size: 24px;
+  background: none;
+  color: $primary-color;
+  font-size: 64px;
+  font-weight: bold;
   cursor: pointer;
   flex-shrink: 0;
 
   &:disabled {
-    opacity: 0.3;
+    opacity: 0.25;
     cursor: not-allowed;
   }
 }
 
-.carousel-counter {
-  text-align: center;
-  color: #666666;
-  margin-top: 12px;
-}
-
 .empty-message {
   text-align: center;
-  color: #666666;
+  color: $text-color;
 }

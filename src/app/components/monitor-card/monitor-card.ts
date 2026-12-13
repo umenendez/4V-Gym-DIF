@@ -10,7 +10,6 @@ import { IconButton } from '../icon-button/icon-button';
 })
 export class MonitorCard {
   name = input<string>('');
-  photo = input<string>('');
   email = input<string>('');
   phone = input<string>('');
 
