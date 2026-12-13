@@ -5,8 +5,25 @@
       (searchChanged)="onSearch($event)">
     </app-monitor-search>
 
-    <app-icon-button icon="add"></app-icon-button>
+    <app-icon-button icon="add" (clicked)="openCreatePopup()"></app-icon-button>
   </div>
 
-  <app-monitor-carousel [monitors]="filteredMonitors()"></app-monitor-carousel>
+  <app-monitor-carousel
+    [monitors]="filteredMonitors()"
+    (editMonitor)="openEditPopup($event)">
+  </app-monitor-carousel>
 </div>
+
+@if (showPopup()) {
+  <app-popup
+    [title]="editingMonitor() ? 'Editar monitor' : 'Nuevo monitor'"
+    (closed)="closePopup()">
+
+    <app-monitor-form
+      [monitor]="editingMonitor()"
+      (accepted)="saveMonitor($event)"
+      (cancelled)="closePopup()">
+    </app-monitor-form>
+
+  </app-popup>
+}

@@ -1,9 +1,7 @@
-
 <button
   type="button"
   class="icon-button"
-  (click)="clicked.emit()"
-  [attr.aria-label]="icon()">
+  (click)="clicked.emit()">
 
   @if (icon() === 'add') {
     +

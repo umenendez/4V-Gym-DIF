@@ -3,6 +3,6 @@
     type="text"
     placeholder="Buscar monitor por nombre..."
     [value]="searchText()"
-    (input)="searchChanged.emit($any($event.target).value)"
+    (input)="onInput($event)"
   />
 </div>

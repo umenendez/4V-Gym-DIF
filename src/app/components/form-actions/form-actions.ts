@@ -10,6 +10,5 @@ export class FormActions {
   acceptLabel = input<string>('ACEPTAR');
   cancelLabel = input<string>('CANCELAR');
 
-  accepted = output<void>();
   cancelled = output<void>();
 }

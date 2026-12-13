@@ -9,4 +9,8 @@ import { Component, input, output } from '@angular/core';
 export class MonitorSearch {
   searchText = input<string>('');
   searchChanged = output<string>();
+
+  onInput(event: Event) {
+    this.searchChanged.emit((event.target as HTMLInputElement).value);
+  }
 }

@@ -6,7 +6,6 @@ import {
 
 @Component({
   selector: 'app-bottom-nav',
-  standalone: true,
   imports: [
     RouterLink,
     RouterLinkActive
