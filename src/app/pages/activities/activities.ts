@@ -144,9 +144,14 @@ export class Activities {
       ? this.activityService.updateActivity(editing.id, activity)
       : this.activityService.addActivity(activity);
 
-    request.subscribe(() => {
-      this.activityService.notifyUpdateActivities(null);
-      this.closePopup();
+    request.subscribe({
+      next: () => {
+        this.activityService.notifyUpdateActivities(null);
+        this.closePopup();
+      },
+      error: error => {
+        alert(error.error ? error.error.description : 'No se ha podido guardar la actividad');
+      }
     });
   }
 
@@ -154,8 +159,13 @@ export class Activities {
     const activity = this.getActivity(slot.start);
 
     if (activity) {
-      this.activityService.deleteActivity(activity.id).subscribe(() => {
-        this.activityService.notifyUpdateActivities(null);
+      this.activityService.deleteActivity(activity.id).subscribe({
+        next: () => {
+          this.activityService.notifyUpdateActivities(null);
+        },
+        error: error => {
+          alert(error.error ? error.error.description : 'No se ha podido borrar la actividad');
+        }
       });
     }
   }
