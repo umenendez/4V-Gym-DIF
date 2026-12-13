@@ -10,7 +10,6 @@ import { IconButton } from '../icon-button/icon-button';
   styleUrl: './activity-slot.scss',
 })
 export class ActivitySlot {
-  // Con actividad = bloque ocupado; null = bloque libre
   activity = input<Activity | null>(null);
 
   addClicked = output<void>();
