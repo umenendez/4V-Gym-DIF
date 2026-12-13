@@ -1,46 +1,25 @@
+<form [formGroup]="activityForm" (ngSubmit)="sendActivity()" class="activity-form">
 
-<form [formGroup]="activityForm" class="activity-form">
-  <div class="form-field">
-    <label for="activityType">Tipo de actividad</label>
+  <select formControlName="activityType" (change)="onTypeChange($event)">
+    <option value="">Tipo Actividad</option>
+    @for (type of activityTypes(); track type.id) {
+      <option [value]="type.id">{{ type.name }}</option>
+    }
+  </select>
 
-    <select
-      id="activityType"
-      formControlName="activityType"
-      (change)="onActivityTypeChange($event)"
-    >
-      <option value="">Selecciona una actividad</option>
-
-      @for (activityType of activityTypes(); track activityType.id) {
-        <option [value]="activityType.id">
-          {{ activityType.name }}
-        </option>
+  @for (control of monitorControls(); track $index) {
+    <select [formControl]="control">
+      <option value="">Monitor {{ $index + 1 }}</option>
+      @for (monitor of monitors(); track monitor.id) {
+        <option [value]="monitor.id">{{ monitor.name }}</option>
       }
     </select>
-  </div>
-
-  @if (requiredMonitorCount > 0) {
-    <div class="form-field">
-      <label>Monitores</label>
-
-      @for (monitorIndex of monitorIndexes; track monitorIndex) {
-        <select
-          [value]="monitorSelections[monitorIndex] ?? ''"
-          (change)="onMonitorChange(monitorIndex, $event)"
-        >
-          <option value="">Selecciona un monitor</option>
-
-          @for (monitor of monitors(); track monitor.id) {
-            <option [value]="monitor.id">
-              {{ monitor.name }}
-            </option>
-          }
-        </select>
-      }
-    </div>
   }
 
-  <div class="form-actions">
-    <button type="button" (click)="cancelled.emit()">Cancelar</button>
-    <button type="button" (click)="submitForm()">Guardar</button>
-  </div>
+  @if (errorMessage() !== '') {
+    <small>{{ errorMessage() }}</small>
+  }
+
+  <app-form-actions (cancelled)="cancelled.emit()"></app-form-actions>
+
 </form>
