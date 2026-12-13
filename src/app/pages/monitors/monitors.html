@@ -1,1 +1,12 @@
-<p>activities works!</p>
+<div class="monitors-page">
+  <div class="top-bar">
+    <app-monitor-search
+      [searchText]="searchText()"
+      (searchChanged)="onSearch($event)">
+    </app-monitor-search>
+
+    <app-icon-button icon="add"></app-icon-button>
+  </div>
+
+  <app-monitor-carousel [monitors]="filteredMonitors()"></app-monitor-carousel>
+</div>

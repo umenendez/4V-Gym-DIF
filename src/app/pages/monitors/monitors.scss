@@ -1,0 +1,18 @@
+:host {
+  display: block;
+}
+
+.monitors-page {
+  padding: 28px 60px;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 40px;
+
+  app-monitor-search {
+    flex: 1;
+  }
+}
