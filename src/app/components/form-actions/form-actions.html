@@ -1,0 +1,9 @@
+<div class="form-actions">
+  <button type="button" class="action-button" (click)="accepted.emit()">
+    {{ acceptLabel() }}
+  </button>
+
+  <button type="button" class="action-button" (click)="cancelled.emit()">
+    {{ cancelLabel() }}
+  </button>
+</div>

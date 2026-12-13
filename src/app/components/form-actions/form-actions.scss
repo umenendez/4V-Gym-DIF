@@ -1,0 +1,23 @@
+@use '../../../styles/variables' as *;
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.action-button {
+  min-width: 150px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background-color: $primary-color;
+  color: $white-color;
+  font-size: $font-size-normal;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
