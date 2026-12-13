@@ -1,7 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Activity } from '../../models/activity.model';
+import { ActivityNew } from '../../models/activity-new.model';
+import { ActivityType } from '../../models/activity-type.model';
+import { Monitor } from '../../models/monitor.model';
 import { ActivityService } from '../../services/activity-service';
+import { ActivityTypeService } from '../../services/activity-type-service';
+import { MonitorService } from '../../services/monitor-service';
 import { Calendar } from '../../components/calendar/calendar';
 import { ActivitySlot } from '../../components/activity-slot/activity-slot';
 import { ActivityForm } from '../../components/activity-form/activity-form';
@@ -16,9 +21,13 @@ import { Popup } from '../../components/popup/popup';
 export class Activities {
   selectedDate = signal(new Date());
   activities = signal<Activity[]>([]);
+  activityTypes = signal<ActivityType[]>([]);
+  monitors = signal<Monitor[]>([]);
 
   showActivityPopup = signal(false);
-  selectedSlot = signal<{ start: string; end: string } | null>(null);
+  editingActivity = signal<Activity | null>(null);
+  formDateStart = signal('');
+  formDateEnd = signal('');
 
   // Los 3 bloques de cada día son siempre fijos
   timeSlots = [
@@ -29,9 +38,20 @@ export class Activities {
 
   private subscriptionUpdate: Subscription | null = null;
 
-  constructor(private activityService: ActivityService) {}
+  constructor(
+    private activityService: ActivityService,
+    private activityTypeService: ActivityTypeService,
+    private monitorService: MonitorService
+  ) {}
 
   ngOnInit() {
+    this.activityTypeService.getActivityTypes().subscribe(response => {
+      this.activityTypes.set(response);
+    });
+    this.monitorService.getMonitors().subscribe(response => {
+      this.monitors.set(response);
+    });
+
     this.loadActivities();
     this.subscriptionUpdate = this.activityService.changesOnActivities.subscribe(() => {
       this.loadActivities();
@@ -73,6 +93,14 @@ export class Activities {
     return day + '-' + month + '-' + date.getFullYear();
   }
 
+  // Une el día elegido con la hora del bloque: yyyy-MM-ddTHH:mm:ss
+  private buildDateTime(time: string): string {
+    const date = this.selectedDate();
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    return date.getFullYear() + '-' + month + '-' + day + 'T' + time + ':00';
+  }
+
   selectDate(date: Date) {
     this.selectedDate.set(new Date(date));
     this.loadActivities();
@@ -90,18 +118,45 @@ export class Activities {
     this.selectDate(date);
   }
 
-  openActivityPopup(slot: { start: string; end: string }) {
-    this.selectedSlot.set(slot);
+  openCreatePopup(slot: { start: string; end: string }) {
+    this.editingActivity.set(null);
+    this.formDateStart.set(this.buildDateTime(slot.start));
+    this.formDateEnd.set(this.buildDateTime(slot.end));
     this.showActivityPopup.set(true);
   }
 
-  closeActivityPopup() {
-    this.showActivityPopup.set(false);
-    this.selectedSlot.set(null);
+  openEditPopup(slot: { start: string; end: string }) {
+    this.editingActivity.set(this.getActivity(slot.start));
+    this.formDateStart.set(this.buildDateTime(slot.start));
+    this.formDateEnd.set(this.buildDateTime(slot.end));
+    this.showActivityPopup.set(true);
   }
 
-  // Provisional: el formulario de actividad lo completamos en el siguiente paso
-  saveActivity() {
-    this.closeActivityPopup();
+  closePopup() {
+    this.showActivityPopup.set(false);
+    this.editingActivity.set(null);
+  }
+
+  saveActivity(activity: ActivityNew) {
+    const editing = this.editingActivity();
+
+    const request = editing
+      ? this.activityService.updateActivity(editing.id, activity)
+      : this.activityService.addActivity(activity);
+
+    request.subscribe(() => {
+      this.activityService.notifyUpdateActivities(null);
+      this.closePopup();
+    });
+  }
+
+  deleteActivity(slot: { start: string; end: string }) {
+    const activity = this.getActivity(slot.start);
+
+    if (activity) {
+      this.activityService.deleteActivity(activity.id).subscribe(() => {
+        this.activityService.notifyUpdateActivities(null);
+      });
+    }
   }
 }

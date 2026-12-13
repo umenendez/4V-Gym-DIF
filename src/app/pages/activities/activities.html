@@ -26,7 +26,9 @@
 
           <app-activity-slot
             [activity]="getActivity(slot.start)"
-            (addClicked)="openActivityPopup(slot)">
+            (addClicked)="openCreatePopup(slot)"
+            (editClicked)="openEditPopup(slot)"
+            (deleteClicked)="deleteActivity(slot)">
           </app-activity-slot>
 
         </div>
@@ -40,14 +42,17 @@
 @if (showActivityPopup()) {
 
   <app-popup
-    title="Nueva actividad"
-    (closed)="closeActivityPopup()">
+    [title]="editingActivity() ? 'Editar actividad' : 'Nueva actividad'"
+    (closed)="closePopup()">
 
     <app-activity-form
-      [activityTypes]="[]"
-      [monitors]="[]"
-      (accepted)="saveActivity()"
-      (cancelled)="closeActivityPopup()">
+      [activityTypes]="activityTypes()"
+      [monitors]="monitors()"
+      [activity]="editingActivity()"
+      [dateStart]="formDateStart()"
+      [dateEnd]="formDateEnd()"
+      (accepted)="saveActivity($event)"
+      (cancelled)="closePopup()">
     </app-activity-form>
 
   </app-popup>
