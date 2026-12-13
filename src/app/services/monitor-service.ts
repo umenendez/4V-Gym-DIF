@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
-import { Observable, of, ReplaySubject } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { Observable, ReplaySubject } from 'rxjs';
+import { API_URL } from '../config/api.config';
 import { Monitor } from '../models/monitor.model';
 
 @Injectable({
@@ -9,40 +11,25 @@ export class MonitorService {
   updateSubject: ReplaySubject<any> = new ReplaySubject();
   changesOnMonitors: Observable<any> = this.updateSubject.asObservable();
 
-  private monitors: Monitor[] = [
-    new Monitor('Miguel Goyena', 'miguel_goyena@cuatrovientos.org', '643231413', '', 1),
-    new Monitor('Lurdes Dominguez', 'ldominguez@gmail.com', '643231413', '', 2),
-    new Monitor('Joaquin Rodriguez', 'jrodri@hotmail.es', '643231413', '', 3),
-    new Monitor('Lucia Rodriguez', 'lucia.rodriguez@gmail.com', '654767676', '', 4)
-  ];
-  private nextId = 5;
+  constructor(private http: HttpClient) {}
 
   notifyUpdateMonitors(data: any) {
     this.updateSubject.next(data);
   }
 
   getMonitors(): Observable<Monitor[]> {
-    return of([...this.monitors]);
-  }
-
-  findById(id: number): Monitor | undefined {
-    return this.monitors.find(monitor => monitor.id === id);
+    return this.http.get<Monitor[]>(`${API_URL}/monitors`);
   }
 
   addMonitor(monitor: Monitor): Observable<Monitor> {
-    const nuevo = new Monitor(monitor.name, monitor.email, monitor.phone, monitor.photo, this.nextId++);
-    this.monitors.push(nuevo);
-    return of(nuevo);
+    return this.http.post<Monitor>(`${API_URL}/monitors`, monitor);
   }
 
   updateMonitor(id: number, monitor: Monitor): Observable<Monitor> {
-    const actualizado = new Monitor(monitor.name, monitor.email, monitor.phone, monitor.photo, id);
-    this.monitors = this.monitors.map(m => (m.id === id ? actualizado : m));
-    return of(actualizado);
+    return this.http.put<Monitor>(`${API_URL}/monitors/${id}`, monitor);
   }
 
   deleteMonitor(id: number): Observable<void> {
-    this.monitors = this.monitors.filter(m => m.id !== id);
-    return of(undefined);
+    return this.http.delete<void>(`${API_URL}/monitors/${id}`);
   }
 }

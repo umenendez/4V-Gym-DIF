@@ -1,1 +1,1 @@
-export const API_URL = 'https://myserver/v1'; // TODO: cambiar por la URL real
+export const API_URL = 'https://TU-URL-AQUI/v1';
