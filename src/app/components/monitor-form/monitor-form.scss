@@ -1,0 +1,34 @@
+@use '../../../styles/variables' as *;
+
+.monitor-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.form-field {
+  width: 100%;
+
+  input {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    background-color: $secondary-color;
+    color: $dark-text-color;
+    font-size: $font-size-normal;
+    outline: none;
+
+    &:focus {
+      outline: 2px solid $primary-color;
+    }
+  }
+
+  small {
+    display: block;
+    margin-top: 4px;
+    color: $primary-color;
+    font-size: $font-size-small;
+  }
+}

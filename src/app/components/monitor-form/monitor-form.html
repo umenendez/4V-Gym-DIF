@@ -1,0 +1,29 @@
+<form [formGroup]="monitorForm" class="monitor-form">
+  <app-avatar [name]="monitorForm.value.name ?? ''"></app-avatar>
+
+  <div class="form-field">
+    <input type="text" formControlName="name" placeholder="Nombre">
+    @if (monitorForm.controls.name.touched && monitorForm.controls.name.invalid) {
+      <small>El nombre es obligatorio</small>
+    }
+  </div>
+
+  <div class="form-field">
+    <input type="email" formControlName="email" placeholder="Email">
+    @if (monitorForm.controls.email.touched && monitorForm.controls.email.invalid) {
+      <small>Introduce un email válido</small>
+    }
+  </div>
+
+  <div class="form-field">
+    <input type="tel" formControlName="phone" placeholder="Teléfono">
+    @if (monitorForm.controls.phone.touched && monitorForm.controls.phone.invalid) {
+      <small>El teléfono debe tener 9 dígitos</small>
+    }
+  </div>
+
+  <app-form-actions
+    (accepted)="submitForm()"
+    (cancelled)="cancelled.emit()">
+  </app-form-actions>
+</form>
