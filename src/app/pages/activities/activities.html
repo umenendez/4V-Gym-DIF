@@ -1,73 +1,22 @@
-
 <div class="activities-page">
 
-  <!-- Calendario lateral -->
-  <aside class="calendar-panel">
-
-    <div class="calendar-header">
-      <button
-        type="button"
-        class="calendar-arrow"
-        (click)="previousMonth()">
-        ‹
-      </button>
-
-      <h2>{{ monthLabel }}</h2>
-
-      <button
-        type="button"
-        class="calendar-arrow"
-        (click)="nextMonth()">
-        ›
-      </button>
-    </div>
-
-    <div class="calendar-weekdays">
-      @for (weekday of weekdays; track weekday) {
-        <span>{{ weekday }}</span>
-      }
-    </div>
-
-    <div class="calendar-days">
-      @for (date of calendarDays; track $index) {
-        <button
-          type="button"
-          class="calendar-day"
-          [class.muted]="date.muted"
-          [class.selected]="date.selected"
-          (click)="selectDate(date.date)">
-          {{ date.day }}
-        </button>
-      }
-    </div>
-
+  <aside class="calendar-side">
+    <app-calendar
+      [selectedDate]="selectedDate()"
+      (dateSelected)="selectDate($event)">
+    </app-calendar>
   </aside>
 
-  <!-- Planificación del día -->
-  <main class="daily-schedule">
+  <section class="daily-schedule">
 
     <div class="schedule-header">
-      <button
-        type="button"
-        class="date-arrow"
-        (click)="previousDay()">
-        «
-      </button>
-
-      <h1>{{ dateLabel }}</h1>
-
-      <button
-        type="button"
-        class="date-arrow"
-        (click)="nextDay()">
-        »
-      </button>
+      <button type="button" class="date-arrow" (click)="previousDay()">«</button>
+      <h2>{{ dateLabel }}</h2>
+      <button type="button" class="date-arrow" (click)="nextDay()">»</button>
     </div>
 
     <div class="schedule-slots">
-
-      @for (slot of timeSlots; track slot.start; let i = $index) {
-
+      @for (slot of timeSlots; track slot.start) {
         <div class="schedule-row">
 
           <div class="time-label">
@@ -75,71 +24,19 @@
             <span>{{ slot.end }}</span>
           </div>
 
-          @if (slot.occupied) {
-
-            <div class="activity-slot occupied">
-
-              <div class="slot-monitors">
-                @for (monitor of slot.monitors; track monitor) {
-                  <div class="slot-monitor">
-
-                    <span class="monitor-symbol">
-                      <span class="monitor-head"></span>
-                      <span class="monitor-body"></span>
-                    </span>
-
-                    <span>{{ monitor }}</span>
-
-                  </div>
-                }
-              </div>
-
-              <span class="activity-symbol">
-                {{ slot.activity }}
-              </span>
-
-              <div class="slot-actions">
-
-                <app-icon-button
-                  icon="delete"
-                  (clicked)="deleteActivity()">
-                </app-icon-button>
-
-                <app-icon-button
-                  icon="edit"
-                  (clicked)="editActivity()">
-                </app-icon-button>
-
-              </div>
-
-            </div>
-
-          } @else {
-
-            <div class="activity-slot free">
-
-              <span>FREE</span>
-
-              <app-icon-button
-                icon="add"
-                (clicked)="openActivityPopup(i)">
-              </app-icon-button>
-
-            </div>
-
-          }
+          <app-activity-slot
+            [activity]="getActivity(slot.start)"
+            (addClicked)="openActivityPopup(slot)">
+          </app-activity-slot>
 
         </div>
-
       }
-
     </div>
 
-  </main>
+  </section>
 
 </div>
 
-<!-- Popup de nueva actividad -->
 @if (showActivityPopup()) {
 
   <app-popup

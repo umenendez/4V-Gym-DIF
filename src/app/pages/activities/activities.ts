@@ -1,45 +1,45 @@
 import { Component, signal } from '@angular/core';
-import { IconButton } from '../../components/icon-button/icon-button';
+import { Subscription } from 'rxjs';
+import { Activity } from '../../models/activity.model';
+import { ActivityService } from '../../services/activity-service';
+import { Calendar } from '../../components/calendar/calendar';
+import { ActivitySlot } from '../../components/activity-slot/activity-slot';
 import { ActivityForm } from '../../components/activity-form/activity-form';
 import { Popup } from '../../components/popup/popup';
 
 @Component({
-  imports: [IconButton, ActivityForm, Popup],
+  imports: [Calendar, ActivitySlot, ActivityForm, Popup],
   selector: 'app-activities',
   styleUrl: './activities.scss',
   templateUrl: './activities.html',
 })
 export class Activities {
+  selectedDate = signal(new Date());
+  activities = signal<Activity[]>([]);
 
   showActivityPopup = signal(false);
-selectedTimeSlot: number | null = null;
+  selectedSlot = signal<{ start: string; end: string } | null>(null);
 
-openActivityPopup(index: number): void {
-  this.selectedTimeSlot = index;
-  this.showActivityPopup.set(true);
-}
+  // Los 3 bloques de cada día son siempre fijos
+  timeSlots = [
+    { start: '10:00', end: '11:30' },
+    { start: '13:30', end: '15:00' },
+    { start: '17:30', end: '19:00' },
+  ];
 
-closeActivityPopup(): void {
-  this.showActivityPopup.set(false);
-  this.selectedTimeSlot = null;
-}
+  private subscriptionUpdate: Subscription | null = null;
 
-saveActivity(): void {
-  console.log('Guardar actividad en la franja:', this.selectedTimeSlot);
-  this.closeActivityPopup();
-}
+  constructor(private activityService: ActivityService) {}
 
-  selectedDate = signal(new Date(2026, 11, 11));
-
-displayedMonth = signal(new Date(2026, 11, 1));
-
-  weekdays = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
-
-  get monthLabel(): string {
-    return this.displayedMonth().toLocaleDateString('es-ES', {
-      month: 'long',
-      year: 'numeric',
+  ngOnInit() {
+    this.loadActivities();
+    this.subscriptionUpdate = this.activityService.changesOnActivities.subscribe(() => {
+      this.loadActivities();
     });
+  }
+
+  ngOnDestroy() {
+    this.subscriptionUpdate!.unsubscribe();
   }
 
   get dateLabel(): string {
@@ -50,111 +50,58 @@ displayedMonth = signal(new Date(2026, 11, 1));
     });
   }
 
-  get calendarDays(): {
-    date: Date;
-    day: number;
-    muted: boolean;
-    selected: boolean;
-  }[] {
-    const month = this.displayedMonth();
-    const firstDay = new Date(month.getFullYear(), month.getMonth(), 1);
-
-    const startDate = new Date(firstDay);
-    startDate.setDate(firstDay.getDate() - firstDay.getDay());
-
-    const days = [];
-
-    for (let i = 0; i < 42; i++) {
-      const date = new Date(startDate);
-      date.setDate(startDate.getDate() + i);
-
-      days.push({
-        date,
-        day: date.getDate(),
-        muted: date.getMonth() !== month.getMonth(),
-        selected: this.isSameDay(date, this.selectedDate()),
+  loadActivities() {
+    this.activityService
+      .getActivities(this.formatDate(this.selectedDate()))
+      .subscribe(response => {
+        this.activities.set(response);
       });
-    }
-
-    return days;
   }
 
-  private isSameDay(date1: Date, date2: Date): boolean {
-    return date1.getDate() === date2.getDate()
-      && date1.getMonth() === date2.getMonth()
-      && date1.getFullYear() === date2.getFullYear();
+  // Devuelve la actividad que empieza a esa hora, o null si el bloque está libre
+  getActivity(start: string): Activity | null {
+    const found = this.activities().find(
+      activity => activity.date_start.substring(11, 16) === start
+    );
+    return found ? found : null;
   }
 
-  selectDate(date: Date): void {
+  // El API espera la fecha como dd-MM-yyyy
+  private formatDate(date: Date): string {
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    return day + '-' + month + '-' + date.getFullYear();
+  }
+
+  selectDate(date: Date) {
     this.selectedDate.set(new Date(date));
-
-    this.displayedMonth.set(
-      new Date(date.getFullYear(), date.getMonth(), 1)
-    );
+    this.loadActivities();
   }
 
-  previousMonth(): void {
-    const month = this.displayedMonth();
-
-    this.displayedMonth.set(
-      new Date(month.getFullYear(), month.getMonth() - 1, 1)
-    );
-  }
-
-  nextMonth(): void {
-    const month = this.displayedMonth();
-
-    this.displayedMonth.set(
-      new Date(month.getFullYear(), month.getMonth() + 1, 1)
-    );
-  }
-
-  previousDay(): void {
+  previousDay() {
     const date = new Date(this.selectedDate());
     date.setDate(date.getDate() - 1);
     this.selectDate(date);
   }
 
-  nextDay(): void {
+  nextDay() {
     const date = new Date(this.selectedDate());
     date.setDate(date.getDate() + 1);
     this.selectDate(date);
   }
 
-  // Conservamos los horarios y sus datos de prueba.
-  timeSlots = [
-    {
-      start: '10:00',
-      end: '11:30',
-      occupied: true,
-      monitors: ['Miguel Goyena'],
-      activity: '🚴',
-    },
-    {
-      start: '13:30',
-      end: '15:00',
-      occupied: false,
-      monitors: [],
-      activity: '',
-    },
-    {
-      start: '17:30',
-      end: '19:00',
-      occupied: true,
-      monitors: ['Miguel Goyena', 'Lucía Rodríguez'],
-      activity: '🧘',
-    },
-  ];
-
-  addActivity(): void {
-    console.log('Añadir actividad');
+  openActivityPopup(slot: { start: string; end: string }) {
+    this.selectedSlot.set(slot);
+    this.showActivityPopup.set(true);
   }
 
-  editActivity(): void {
-    console.log('Editar actividad');
+  closeActivityPopup() {
+    this.showActivityPopup.set(false);
+    this.selectedSlot.set(null);
   }
 
-  deleteActivity(): void {
-    console.log('Eliminar actividad');
+  // Provisional: el formulario de actividad lo completamos en el siguiente paso
+  saveActivity() {
+    this.closeActivityPopup();
   }
 }

@@ -1,0 +1,30 @@
+@if (activity(); as currentActivity) {
+
+  <div class="activity-slot occupied">
+
+    <div class="slot-monitors">
+      @for (monitor of currentActivity.monitors; track monitor.id) {
+        <div class="slot-monitor">
+          <app-avatar></app-avatar>
+          <span>{{ monitor.name }}</span>
+        </div>
+      }
+    </div>
+
+    <span class="activity-symbol">{{ symbol }}</span>
+
+    <div class="slot-actions">
+      <app-icon-button icon="delete" (clicked)="deleteClicked.emit()"></app-icon-button>
+      <app-icon-button icon="edit" (clicked)="editClicked.emit()"></app-icon-button>
+    </div>
+
+  </div>
+
+} @else {
+
+  <div class="activity-slot free">
+    <span>FREE</span>
+    <app-icon-button icon="add" (clicked)="addClicked.emit()"></app-icon-button>
+  </div>
+
+}
